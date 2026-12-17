@@ -10,6 +10,42 @@ Rutas de Notas
 
 Parametros del listado: `q`, `numdoc`, `numcli`, `numalm`, `numuser`, `numvend`, `numzona`, `fecha1`, `fecha2`, `status`, `divisa`, `limit` (100), `offset`, `order` (`id|created|updated|numdoc|fecha|total`, prefijo `-` para descendente), `totalizar=true` (totales por moneda), `onlyitems=true` (con totalizar, solo el conteo) y `format=pdf|xlsx`.
 
+Ejemplo de listado:
+
+```
+curl 'https://siscom.saitnube.com/api/v3/notas?totalizar=false&fecha1=20261201&fecha2=20261231' -H 'X-sait-api-key: <API_KEY>'
+```
+
+```json
+{
+  "result": [
+    {
+      "created": "2026-12-14 13:03:58",
+      "descuento": "0.00",
+      "divisa": "P",
+      "fecha": "2026-12-14",
+      "hora": "13:02:51",
+      "id": "3586449",
+      "importe": "11201.28",
+      "impuesto1": "1792.20",
+      "impuesto2": "0.00",
+      "moneda": "MXN",
+      "nomcli": "LINA LOPEZ VIDAL",
+      "numalm": "99",
+      "numcli": "  SN1",
+      "numdoc": "       SN1",
+      "numfact": "",
+      "status": "0",
+      "tc": "1.0000",
+      "tipodoc": " N",
+      "total": "12993.48",
+      "updated": "2026-12-14 13:03:58"
+    }
+  ],
+  "error": ""
+}
+```
+
 Campos de las Notas
 
 | Campo      | Significado                                                     |
