@@ -5,8 +5,10 @@ Rutas de Notas
 | Accion         | Ruta                                  |
 | -------------- | ------------------------------------- |
 | Leer por clave | GET  /api/v3/clientes/clave/:numdoc   |
+| Listar         | GET  /api/v3/notas                    |
 
 
+Parametros del listado: `q`, `numdoc`, `numcli`, `numalm`, `numuser`, `numvend`, `numzona`, `fecha1`, `fecha2`, `status`, `divisa`, `limit` (100), `offset`, `order` (`id|created|updated|numdoc|fecha|total`, prefijo `-` para descendente), `totalizar=true` (totales por moneda), `onlyitems=true` (con totalizar, solo el conteo) y `format=pdf|xlsx`.
 
 Campos de las Notas
 

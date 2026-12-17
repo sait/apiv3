@@ -316,7 +316,7 @@ GET /api/v3/cotizaciones?filters...
 | precio1 | traer todos los documentos con total mayor a precio1 | busqueda mayor a       | traer cotizaciones con total de venta mayor a 50 pesos                    |
 | precio2 | traer todos los documentos con total menor a precio2 | busqueda menor a       | traer cotizaciones con total de venta menor a 250 pesos                   |
 | order   |                                                      | ordenar cotizaciones   | ordenar cotizaciones segun updated,id,numdoc,fecha,numcli,numvend,numuser |
-| format  | generar reporte en lugar de JSON (ignora limit y offset) | reporte            | pdf, xlsx                                                                 |
+| format  | generar reporte en lugar de JSON (ignora limit y offset; sin order sale por fecha y folio)| reporte            | pdf, xlsx                                                                 |
 
 response:
 ```json

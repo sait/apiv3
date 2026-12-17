@@ -70,7 +70,7 @@ Response
 
 GET /api/v3/gastos?filtros...&format=pdf
 
-Usa los mismos filtros, excepto `limit` y `offset`: el reporte trae todos los gastos que cumplan los filtros. Las columnas son fecha, folio, proveedor, RFC, moneda, total, total MXN y UUID; la fila de totales suma Total (moneda de cada gasto) y Total MXN (`total * tc` si la divisa no es `P`). En el encabezado aparecen el tipo de gasto, proveedor y sucursal con su nombre ("Todos"/"Todas" si no se filtran), el folio y el periodo. La respuesta trae el archivo en base64 y el nombre sugerido:
+Usa los mismos filtros, excepto `limit` y `offset`: el reporte trae todos los gastos que cumplan los filtros. Las columnas son fecha, folio, proveedor, RFC, moneda, total, total MXN y UUID; la fila de totales suma Total (moneda de cada gasto) y Total MXN (`total * tc` si la divisa no es `P`). En el encabezado aparecen el tipo de gasto, proveedor y sucursal con su nombre ("Todos"/"Todas" si no se filtran), el folio y el periodo. Sin `order` (o con uno no permitido) sale ordenado por fecha y folio. La respuesta trae el archivo en base64 y el nombre sugerido:
 
 ```json
 {

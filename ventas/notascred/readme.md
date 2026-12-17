@@ -169,7 +169,7 @@ Response
 | subtotal  | `docum.importe`, antes de descuento e impuestos                    |
 | total     | `subtotal - descuento + impuesto1 + impuesto2`, moneda del documento |
 
-Con `format=pdf` o `format=xlsx` el reporte tiene las columnas Fecha, Folio, Cliente, Moneda, Subtotal, Descuento, IVA, IEPS, Total y Total MXN. Las notas canceladas (status 1 o 3) se marcan en color y no se suman en la fila de totales; Total MXN es la única columna de importes que suma monedas distintas de forma consistente.
+Con `format=pdf` o `format=xlsx` el reporte tiene las columnas Fecha, Folio, Cliente, Moneda, Subtotal, Descuento, IVA, IEPS, Total y Total MXN. Las notas canceladas (status 1 o 3) se marcan en color y no se suman en la fila de totales; Total MXN es la única columna de importes que suma monedas distintas de forma consistente. Sin `order` (o con uno no permitido) el reporte sale ordenado por fecha y folio.
 
 ---
 ### Totales de notas de credito

@@ -18,7 +18,7 @@ Regresa los encabezados de los documentos de compra (sin partidas). Si no se env
 |-----------|-----------------------------------------------------|------------------------|----------------------------------------------------------------------|
 | offset    | A partir del registro a iniciar                     | despues de             | desde que registro empezar: offset=10                                |
 | limit     | Cuantos registros obtener                           | cantidad               | cuantos registros recibir: limit=50                                  |
-| tipodoc   | tipo de documento. Default " C"                     | busqueda por exactitud | " C"=Compras, "DC"=Devoluciones de compra, " O"=Ordenes              |
+| tipodoc   | tipo de documento. Default `C` (compras)            | busqueda por exactitud | `C`=Compras, `DC`=Devoluciones de compra. Ver [tipodoc](#tipodoc)   |
 | q         | Palabras a buscar (numdoc, refer, numprov, nomprov) | busqueda por similitud | traer compras donde numdoc,refer,numprov,nomprov sean similares a q=F-0098 |
 | numdoc    | clave de compra                                     | busqueda por exactitud | traer compras cuando numdoc="A41512"                                 |
 | numalm    | clave de almacen                                    | busqueda por exactitud | traer compras cuando numalm=" 1"                                     |
@@ -30,6 +30,23 @@ Regresa los encabezados de los documentos de compra (sin partidas). Si no se env
 | fecha2    | traer las compras con fecha menor o igual a fecha2  | busqueda menor a       | traer compras con fecha de registro menor a "2025-03-29"             |
 | totalizar | regresar totales en lugar del listado               | totales                | ver [Totales de compras](#totales-de-compras)                        |
 | format    | generar reporte en lugar de JSON (ignora limit y offset) | reporte           | pdf, xlsx                                                            |
+
+#### tipodoc
+
+| tipodoc | Documentos de `docum`                       |
+|---------|---------------------------------------------|
+| `C`     | Compras (`tipodoc = ' C'`). Es el default   |
+| `DC`    | Devoluciones de compra (`tipodoc = 'DC'`)   |
+
+- Sin `tipodoc` (o vacío) se listan solo compras.
+- Se alinea a la derecha a 2 caracteres como en `docum`: `C`, `" C"` y `+C` en la URL (el `+` es un espacio) son lo mismo.
+- Cualquier otro valor, incluidas las órdenes de compra (`O`), regresa 400:
+
+```json
+{ "error": "compras.List: tipodoc 'O' no valido, opciones: C (compras), DC (devoluciones de compra)" }
+```
+
+- Aplica igual al listado, a los [totales](#totales-de-compras) y al reporte PDF/XLSX.
 
 Response
 ```json
@@ -65,7 +82,7 @@ Response
 | total   | importe + impuesto1 + impuesto2 - descuento - descuentog            |
 | total_mxn | total convertido a MXN: `total * tc` si la divisa no es `P`       |
 
-Con `format=pdf` o `format=xlsx` regresa el reporte con las columnas Fecha, Folio, Referencia, Proveedor, Moneda, Subtotal, Descuento, IVA, IEPS, Total y Total MXN, igual que el reporte de notas de credito. Las compras canceladas (status 1 o 3) se marcan en color y no se suman en la fila de totales. En los filtros aparecen la sucursal y el proveedor con su nombre.
+Con `format=pdf` o `format=xlsx` regresa el reporte con las columnas Fecha, Folio, Referencia, Proveedor, Moneda, Subtotal, Descuento, IVA, IEPS, Total y Total MXN, igual que el reporte de notas de credito. El titulo es "Reporte de Compras" o, con `tipodoc=DC`, "Reporte de Devoluciones de Compra". Los documentos cancelados (status 1 o 3) se marcan en color y no se suman en la fila de totales. En los filtros aparecen la sucursal y el proveedor con su nombre. Sin `order` (o con uno no permitido) el reporte sale ordenado por fecha y folio.
 
 ```json
 {
@@ -81,7 +98,8 @@ Totales agrupados por Divisa, en el caso de la moneda "ZZZ" se refiere a la suma
 
 GET /api/v3/compras?totalizar=true&filters...
 
-Acepta los mismos filtros que [Listar](#listar), excepto `limit` y `offset`.
+Acepta los mismos filtros que [Listar](#listar), incluido `tipodoc`, excepto `limit` y `offset`.
+Los documentos cancelados (status 1 o 3) cuentan en `items` pero no se suman; `status` vacío (`NULL`) cuenta como vigente y sí se suma.
 Si se envia `onlyitems=true` solo regresa la cantidad de documentos: `{"items": "1203"}`.
 
 Response

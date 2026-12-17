@@ -258,7 +258,7 @@ GET /api/v3/pedidos
 | fecha2    | traer todos los documentos menores a fecha2          |
 | precio1   | traer todos los documentos con total mayor a precio1 |
 | precio2   | traer todos los documentos con total menor a precio2 |
-| format    | pdf o xlsx: genera el reporte (ignora limit y offset) |
+| format    | pdf o xlsx: genera el reporte (ignora limit y offset; sin order sale por fecha y folio)|
 
 response:
 ```json

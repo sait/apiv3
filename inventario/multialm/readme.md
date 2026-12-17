@@ -75,7 +75,7 @@ response:
 ]
 ```
 
-Reporte (`format=pdf|xlsx`): "Existencias por articulo", una fila por almacen con las columnas Almacen, Nombre, Ubicacion, Existencia, Apartados, Ordenados, Minimo y Maximo. Como todas las filas son del mismo articulo, la fila de totales suma existencia, apartados y ordenados; minimo y maximo no se suman. En los filtros aparecen el articulo y el almacen con su nombre.
+Reporte (`format=pdf|xlsx`): "Existencias por articulo", una fila por almacen con las columnas Almacen, Nombre, Ubicacion, Existencia, Apartados, Ordenados, Minimo y Maximo. Como todas las filas son del mismo articulo, la fila de totales suma existencia, apartados y ordenados; minimo y maximo no se suman. En los filtros aparecen el articulo y el almacen con su nombre. Sin `order` sale ordenado por almacen.
 
 ```json
 {
